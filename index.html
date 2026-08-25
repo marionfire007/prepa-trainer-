@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf2ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Prépa Trainer V3+</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div><small>PCSI → PC</small><h1>Prépa Trainer</h1></div>
+  <button id="reset" class="ghost">Réinitialiser</button>
+</header>
+
+<main>
+<section id="home" class="screen active">
+  <div class="hero card"><small>TON ESPACE DE RÉVISION</small><h2>Travaille exactement ce dont tu as besoin.</h2><p>Chaque matière possède ses propres chapitres et son propre mode de révision mixte.</p></div>
+
+  <h3>🧮 MATHS</h3><div id="maths" class="grid"></div>
+  <button class="mix" data-action="mix" data-subject="maths">⚡ Révision mixte maths</button>
+
+  <h3>🧪 CHIMIE</h3><div id="chem" class="grid"></div>
+  <button class="mix" data-action="mix" data-subject="chem">⚡ Révision mixte chimie</button>
+
+  <h3>🇬🇧 ENGLISH</h3><div id="english" class="grid"></div>
+  <button class="mix" data-action="mix" data-subject="english">⚡ English — révision mixte</button>
+
+  <h3>🇫🇷 FRANÇAIS</h3>
+  <div class="card"><p id="themeSummary">Aucun thème pour le moment.</p><button class="primary" data-action="french">Ouvrir mon carnet</button></div>
+</section>
+
+<section id="quiz" class="screen">
+  <button class="back" data-action="home">← Accueil</button>
+  <div class="quiztop"><div><small>ENTRAÎNEMENT</small><h2 id="quizTitle"></h2></div><b id="counter"></b></div>
+  <div class="card">
+    <span id="level" class="pill"></span>
+    <div id="question" class="question"></div>
+    <textarea id="answer" rows="3" placeholder="Ta réponse…"></textarea>
+    <div class="actions"><button id="hint" class="secondary">💡 Indice</button><button id="check" class="primary">Vérifier</button></div>
+    <div id="feedback"></div>
+    <button id="next" class="primary hidden">Suivant →</button>
+  </div>
+</section>
+
+<section id="result" class="screen">
+  <button class="back" data-action="home">← Accueil</button>
+  <div class="card result"><div id="score"></div><h2 id="resultTitle"></h2><p id="resultSub"></p></div>
+  <div id="details"></div>
+</section>
+
+<section id="french" class="screen">
+  <button class="back" data-action="home">← Accueil</button>
+  <h2>🇫🇷 Mon carnet de français</h2>
+  <p>Crée autant de thèmes que tu veux. Chaque thème a sa propre couleur.</p>
+  <div class="card add">
+    <input id="themeName" placeholder="Nom du thème">
+    <input id="themeColor" type="color" value="#6d9df7">
+    <button id="addTheme" class="primary">+ Ajouter</button>
+  </div>
+  <div id="themes"></div>
+</section>
+</main>
+
+<nav>
+<button data-action="home">⌂<span>Accueil</span></button>
+<button data-action="mix" data-subject="maths">∑<span>Maths</span></button>
+<button data-action="mix" data-subject="chem">⚗<span>Chimie</span></button>
+<button data-action="mix" data-subject="english">EN<span>English</span></button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
